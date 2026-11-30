@@ -7,7 +7,9 @@
   <meta name="description" content="Handcrafted 3D printed products from Crafted.i.mentions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Grenze+Gotisch:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Grenze+Gotisch:wght@500;600;700&amp;display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Grenze+Gotisch:wght@500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Grenze+Gotisch:wght@500;600;700&amp;display=swap" rel="stylesheet" /></noscript>
   <link rel="icon" href="/favicon.v6.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.v6.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.v6.png" />
@@ -25,7 +27,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="#top"><picture><source srcset="/img/logo-header.v7.webp" type="image/webp"><img src="/img/logo-header.v7.png" alt="Crafted.i.mentions" width="1024" height="1024"></picture></a>
+    <a class="logo" href="#top"><picture><source srcset="/img/logo-header.v7.webp" type="image/webp"><img src="/img/logo-header.v7.png" alt="Crafted.i.mentions" width="1024" height="1024" decoding="async" fetchpriority="high"></picture></a>
     <nav aria-label="Primary">
       <a href="#products">Shop</a>
       <a href="#about">About</a>
