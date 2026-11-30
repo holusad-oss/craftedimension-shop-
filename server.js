@@ -588,6 +588,9 @@ app.delete('/api/admin/products/:id', auth, async (req, res) => {
   res.json({ ok: true });
 });
 
+app.get('/about', (req, res) => res.redirect(301, '/#about'));
+app.get('/contact', (req, res) => res.redirect(301, '/#contact'));
+app.get('/shop', (req, res) => res.redirect(301, '/#products'));
 app.get(['/', '/index.html'], (req, res) => sendShopHtml(req, res, 'index.html'));
 app.get(['/privacy', '/privacy.html'], (req, res) => sendShopHtml(req, res, 'privacy.html'));
 app.get(['/materials', '/materials.html'], (req, res) => sendShopHtml(req, res, 'materials.html'));
@@ -615,6 +618,7 @@ app.post('/api/contact', contactLimit, async (req, res) => {
 app.use(express.static(path.join(__dirname, 'public'), {
   setHeaders(res, filePath) {
     if (/\.v\d+\.[a-z0-9]+$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    else if (/\.(css|js)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=3600');
   },
 }));
 async function start() {
